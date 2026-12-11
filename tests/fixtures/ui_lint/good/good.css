@@ -1,0 +1,20 @@
+
+.a { transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+.b { transition: transform 250ms ease-in-out; }
+.c { transform: scale(0.95); opacity: 0; transition: opacity 200ms ease-out; }
+.d { height: 100vh; height: 100dvh; }
+@media (hover: hover) and (pointer: fine) { .e:hover { color: red; } }
+.f { outline: none; }
+.f:focus-visible { outline: 2px solid #09f; }
+.g { outline: none; box-shadow: 0 0 0 2px #09f; }
+.h { z-index: 40; }
+.modal { transition: transform 500ms ease-out; }
+.i { animation: spin 2s linear infinite; }
+.j { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms ease-out; }
+.k { box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 4px 12px rgba(0,0,0,.08); }
+.l { box-shadow: inset 2px 2px 0 #000; }
+.m { background: linear-gradient(to bottom, rgba(0,0,0,.4), transparent); }
+.n { background: linear-gradient(90deg, #111, #eee); }
+.p { box-shadow: 0 8px 24px rgba(0,0,0,.12); filter: blur(4px); }
+.o { clip-path: inset(0 0 100% 0); transition: clip-path 250ms ease-in-out; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }

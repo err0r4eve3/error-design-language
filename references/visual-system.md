@@ -60,7 +60,7 @@
 | 工具页容器 | 1120–1280px 或按工作台延展 | 不能机械限制 IDE、表格和画布 |
 | 阅读列 | 中文约 32–42em；西文约 65–75ch | `ch` 不等于汉字个数，实际长文验证 |
 | 控件可见高度 | 36–44px | 桌面密度与移动触控分开考虑 |
-| 移动触控目标 | 默认至少 44×44 CSS px | 是此 Skill 的易用性目标，不声称是 WCAG AA 的统一最小值 |
+| 移动触控目标 | 见 [工艺审计清单](craft-checklist.md) 第 1 节 | 由 ui_render_check R05 检查 |
 
 沿用项目字体。没有既有字体时用系统无衬线与中文回退；数字、金额和参数可用等宽数字，代码用等宽字体。衬线只用于适合的编辑性标题或品牌，不能成为所有工作台的新默认。
 
@@ -99,6 +99,6 @@
 
 普通文字对比度至少 4.5:1；大字号文字适用 3:1 的条件需按规范判断。必要的控件边界和状态指示相对相邻色达到 3:1；不是每条装饰分隔线都必须达到这一值。不要通过对比度达标推断整体无障碍合规。参见 [W3C 文字对比](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) 与 [非文字对比](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)。
 
-WCAG 2.2 AA 的目标尺寸规则采用 24×24 CSS px，并有间距等例外；本 Skill 默认移动端 44×44 是更宽松的触控设计目标。参见 [W3C 目标尺寸](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)。
+WCAG 2.2 AA 的目标尺寸规则采用 24×24 CSS px，并有间距等例外；触控目标的 44px 是本 Skill 自定的设计目标，不是 WCAG 的统一最小值。参见 [W3C 目标尺寸](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)。
 
 玻璃需测合成背景；hover、selected、focus、disabled 与错误文本分别检查。关闭模糊或用更复杂内容作背景后，文字不能失去可辨识度。

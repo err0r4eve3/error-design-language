@@ -21,8 +21,11 @@
 - [工艺审计清单](references/craft-checklist.md)：合并 Vercel、Impeccable、baseline-ui 等的检查项，按严重度分级，附评审输出格式。
 - [工作台屏幕与截图评审](references/taste-v2-app-screens.md)：一屏一问题、数据自洽、状态与截图评审循环（蒸馏自 Taste Skill v2）。
 - [动效构建](references/motion.md)、[动效评审与审计](references/motion-review.md)、[手机网页](references/mobile-web.md)、[Expo 动效](references/motion-expo.md)、[选库与变体原型](references/libraries-and-variants.md)、[Apple 设计基础](references/apple-foundations.md)：蒸馏自 `emilkowalski/skills`（MIT），来源和未采用项见 [第三方来源与许可](references/third-party-sources.md)。
+- [反 AI 痕迹与细节规范](references/anti-slop-and-craft.md)：AI 痕迹清单、交互状态、Claude 客户端细节、幻灯片规则。
+- [Krug 与 CRAP](references/krug-and-crap.md)：文案、导航、版面四原则、字体与配色，附十步检查。
 - [验收规则](references/verification.md)：关键状态与用户路径。
 - [依据与边界](references/evidence.md)：历史反馈与当前规则的适用范围。
+- 机检脚本：`scripts/ui_lint.py`（静态源码 U01–U17）和 `scripts/ui_render_check.mjs`（渲染后 R01–R10），数值规则（触控 44px、输入框 16px、hover 门控、动效时长、副标题与光晕）只在对应 reference 里写一次，其余位置指向它。
 - [交互样张](assets/preview.html)：下载仓库后直接用浏览器打开，可离线运行。
 
 样张必须保留同目录的 `tokens.css`、`components.css` 和 `preview.css`。无远程资源、网络请求或数据持久化。液态玻璃是轻量 CSS 材质近似。

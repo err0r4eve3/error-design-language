@@ -96,7 +96,7 @@
 - 需要别的曲线时到 easing.dev 或 easings.co 取，手调贝塞尔容易出怪曲线。
 - 项目已有 `--dl-ease: cubic-bezier(.2,.8,.2,1)`（`assets/tokens.css`）时继续用它当 ease-out，全站一条。
 
-时长：
+时长（动效时长的唯一完整说明；超过 300ms 的由 ui_lint U10 检查）：
 
 | 元素 | 时长 |
 |---|---|
@@ -142,7 +142,7 @@
 ```
 
 - 减少动态效果的含义是更少、更轻：去掉位移、缩放、视差和回弹，保留帮助理解的 `opacity` 和颜色变化，降级为 200ms 淡入淡出。
-- 触屏会在点按后留下 hover 状态。hover 门控的统一规则：会在手机上用的项目，全部 `:hover` 规则放进 `(hover: hover) and (pointer: fine)`；评审时，未门控的 hover 形变（`transform`）记“中”，未门控的 hover 颜色或底色记“低”。按下反馈写在 `:active` 上，所有输入方式都生效。
+- hover 门控见 [手机网页](mobile-web.md) 症状表第一行，由 ui_lint U07 检查。评审时，未门控的 hover 形变（`transform`）记“中”，未门控的 hover 颜色或底色记“低”。
 - 项目用全局重置块（`* { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }`）时，它会压掉单独写的 200ms 降级。两种做法选一种：全局重置，或逐组件降级；本 Skill 用逐组件降级。
 - 表达等待的循环（加载转圈、骨架屏）在减少动态效果下保留。`scroll-behavior: smooth` 在减少动态效果下设回 `auto`。（这两条是本 Skill 的补充，上游技能没有。）
 - 明暗主题切换时前景和背景同步生效（SKILL.md 第 2 节）：颜色类属性要么都过渡、要么都即时。

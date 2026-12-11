@@ -1,0 +1,6 @@
+/* ui-lint: allow U03 旧页面整体淡入，已评估 */
+.a { transition: all 0.2s; }
+.b { transition: all 0.2s; } /* ui-lint: allow U03 同行豁免 */
+.filler { color: #111; }
+.c { transition: all 0.2s; } /* ui-lint: allow U03 */
+.d { transition: all 0.2s; }

@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>bad</title>
+<style>
+body{margin:0;font-family:Georgia,serif}
+.wide{width:900px;background:#eee}
+.clip{width:100px;overflow:hidden;white-space:nowrap;background:#ddd}
+.a{position:absolute;left:20px;top:300px;width:200px;height:40px;background:#fff}
+.b{position:absolute;left:40px;top:310px;width:200px;height:40px;background:#fff}
+.low{color:#aaa;background:#fff;font-size:14px}
+.tiny{display:inline-block;width:16px;height:16px}
+input.small{font-size:12px}
+.f1{font-family:Arial}.f2{font-family:Verdana}
+</style></head><body>
+<h2>账户</h2><p class="sub" style="font-size:13px;color:#555">在这里可以管理你的账户信息和订阅</p>
+<div class="wide">宽元素</div>
+<div class="clip">这是一段很长很长很长很长很长的被裁剪文字</div>
+<div class="a">块 A 文字</div><div class="b">块 B 文字</div>
+<p class="low">低对比度文字</p>
+<button class="tiny">x</button>
+<input class="small" type="text" value="abc">
+<p class="f1">Arial</p><p class="f2">Verdana</p>
+<form><input type="radio" name="g" checked><input type="radio" name="g" checked></form>
+<div role="tablist"><span role="tab" aria-selected="true">1</span><span role="tab" aria-selected="true">2</span></div>
+</body></html>

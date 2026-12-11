@@ -1,0 +1,18 @@
+
+.a { transition: all 0.2s ease-in; }
+.b { transition-property: all; animation: pop 1s var(--ease-bounce); --ease-bounce: cubic-bezier(.3,1.5,.5,1); }
+.c { transform: scale(0); transition: transform 600ms ease-out; }
+.d { height: 100vh; }
+.e:hover { color: red; }
+.f { outline: none; }
+.g { z-index: 9999; }
+.h { transition: opacity 400ms ease-out; }
+.modal { transition: opacity 700ms ease-out; }
+.i { transition: height 200ms ease-out; }
+@keyframes grow { from { width: 0; } to { width: 100%; } }
+.j { box-shadow: 4px 4px 0 #000; }
+.k { background: linear-gradient(90deg, #ff0066, #3300ff); }
+.l { background: linear-gradient(90deg, #ff0066, #3300ff); -webkit-background-clip: text; color: transparent; }
+.m { padding-top: env(safe-area-inset-top); }
+.n { box-shadow: 0 0 40px rgba(255, 90, 0, 0.5); }
+.o { filter: blur(80px); }

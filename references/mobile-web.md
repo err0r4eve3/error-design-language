@@ -2,7 +2,7 @@
 
 来源：`emilkowalski/skills` 的 `mobile-native`（MIT，Copyright (c) 2026 Emil Kowalski），按上游 2026-11-13 版取值。许可和对照见 [第三方来源与许可](third-party-sources.md)。本文用自己的写法重写。
 
-适用：网页应用要在手机上用，或用户反馈“电脑上正常，手机上感觉不对”。范围是平台层：视口、触控、滚动、安全区、浏览器外框。动效本身见 [动效构建](motion.md)，React Native 见 [Expo 动效](motion-expo.md)。布局和任务层面的移动端规则在 SKILL.md 第 6 节。命中区（触屏至少 44×44px）和浏览器自带表面的检查项在 [工艺审计清单](craft-checklist.md) 第 1、4 节，做手机检查时一并读。
+适用：网页应用要在手机上用，或用户反馈“电脑上正常，手机上感觉不对”。范围是平台层：视口、触控、滚动、安全区、浏览器外框。动效本身见 [动效构建](motion.md)，React Native 见 [Expo 动效](motion-expo.md)。布局和任务层面的移动端规则在 SKILL.md 第 6 节。命中区（见 craft-checklist 第 1 节，由 ui_render_check R05 检查）和浏览器自带表面的检查项在 [工艺审计清单](craft-checklist.md) 第 1、4 节，做手机检查时一并读。
 
 ## 原则
 
@@ -10,14 +10,14 @@
 2. 每条修复只用在它的原因成立的地方。`user-select: none` 加在按钮上是对的，加在正文上是缺陷。
 3. 用媒体查询问能力：`(hover: hover)`、`(pointer: fine)`、`env()`、`dvh`。设备判断交给平台，代码里不读 UA，也不按屏幕宽度猜是否触屏。
 4. 触屏和鼠标会同时存在（带触控板的 iPad、触屏笔记本），两种输入都要成立。
-5. 保留页面缩放。输入框聚焦放大的修法是把字号设到 16px。
+5. 保留页面缩放。输入框聚焦放大的修法见下文“输入框”。
 6. 浏览器的设备模拟复现不了本文的任何一条。交付时写明哪些是从代码确认的、哪些要在真机上确认。
 
 ## 症状对照
 
 | 症状 | 原因 | 修法 |
 |---|---|---|
-| 点按后 hover 样式一直留着 | 触屏用点按模拟 hover，直到点别处才取消 | hover 样式放进 `@media (hover: hover) and (pointer: fine)`；按下反馈写在 `:active` |
+| 点按后 hover 样式一直留着（hover 门控的唯一完整说明；由 ui_lint U07 检查） | 触屏用点按模拟 hover，直到点别处才取消 | hover 样式放进 `@media (hover: hover) and (pointer: fine)`；按下反馈写在 `:active` |
 | 点按时闪一下灰色或蓝色 | 浏览器给可点元素画的默认高亮 | `html { -webkit-tap-highlight-color: transparent; }`，同时给每个可点元素做 `:active` 状态 |
 | 高度不对，底部按钮被地址栏挡住 | `100vh` 是地址栏收起后的最大高度 | 应用外壳和抽屉用 `100dvh`；首屏大图用 `min-height: 100svh` |
 | 聚焦输入框时页面被放大 | iOS Safari 对字号小于 16px 的输入框自动放大，失焦后停在放大状态 | `input, textarea, select { font-size: 16px; }` |
@@ -42,7 +42,7 @@
 
 ### 输入框
 
-- 字号下限 16px。设计稿要求桌面端用更小的字时，只在 `@media (pointer: coarse)` 里设 16px；按能力判断，不按屏幕宽度。本 Skill 已有的写法 `font-size: max(16px, …)` 等效。
+- 字号下限 16px（输入框字号的唯一完整说明；由 ui_render_check R04 和 ui_lint U01 检查）。设计稿要求桌面端用更小的字时，只在 `@media (pointer: coarse)` 里设 16px；按能力判断，不按屏幕宽度。本 Skill 已有的写法 `font-size: max(16px, …)` 等效。
 - 查特异性：`.form input { font-size: 13px }` 这类更具体的规则会盖过 `input { font-size: 16px }`。逐个确认每个输入框最终算出的字号。
 - 给键盘类型：验证码 `inputmode="numeric"`，金额 `inputmode="decimal"`，邮箱 `type="email"`，电话 `type="tel"`。
 - 用户名和验证码加 `autocapitalize="none"` 和 `autocorrect="off"`。

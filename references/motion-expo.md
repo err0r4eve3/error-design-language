@@ -100,7 +100,7 @@ const EASE_SHEET = Easing.bezier(0.32, 0.72, 0, 1);    // iOS 面板曲线
 | 页面转场 | 平台默认值，保持原样 |
 | toast | 进 300ms，出 250ms（比进场快约 20%） |
 
-应用内的 UI 动效在 300ms 以内。原生 toast 也在 300ms 以内（网页的 400ms toast 是 Sonner 的例外）。
+应用内的 UI 动效上限见 [动效构建](motion.md) 第 5 节（ui_lint U10 只检查网页源码）；原生 toast 也在 300ms 以内。
 
 ## 6. 留在 UI 运行时
 
@@ -131,7 +131,7 @@ useAnimatedReaction(
 
 - 按下时给反馈，松开时提交。
 - 可按元素：`scale: 0.97`，120ms，`Pressable` 加 CSS transition。这里 `setState` 可以用，因为一次按压只触发两次。原生应用里沿用上游的 0.97；网页按本 Skill 的 0.96。
-- 触控目标至少 44×44pt（Android 48dp）。视觉更小时加 `hitSlop`，视觉尺寸保持不变。
+- 触控目标按 [工艺审计清单](craft-checklist.md) 第 1 节取值，Expo 里单位是 pt（Android 48dp）。视觉更小时加 `hitSlop`，视觉尺寸保持不变。
 - 加 `pressRetentionOffset`，手指偏移几像素时按压仍然成立。
 - Android 水波纹只用在 Material 风格的应用里。自定义设计的应用两个平台用同一种缩放。
 

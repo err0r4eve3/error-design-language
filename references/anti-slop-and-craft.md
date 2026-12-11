@@ -62,17 +62,7 @@
 - 数据图表不加装饰性弹性。
 - 只动 `transform` 和 `opacity`，不动 width、height、padding、margin。
 
-时长：
-| 元素 | 时长 |
-|---|---|
-| 按钮按下 | 默认 120ms，范围 100–160ms |
-| Tooltip、小弹层 | 125–200ms |
-| 下拉、选择器 | 150–250ms |
-| 对话框 | 200–300ms，上限 500ms |
-| 抽屉、底部面板 | 300–500ms |
-| toast | 400ms `ease` |
-
-UI 动画默认 <300ms；对话框、抽屉、底部面板、toast 是例外。同一组 tooltip 第二个起立即出现。
+时长见 [动效构建](motion.md) 第 5 节，超过 300ms 的由 ui_lint U10 检查。
 
 缓动：
 - 进入、退出用 ease-out：`cubic-bezier(0.23, 1, 0.32, 1)`。
@@ -85,16 +75,16 @@ UI 动画默认 <300ms；对话框、抽屉、底部面板、toast 是例外。�
 - 按钮按下 `scale(0.96)`（可用范围 0.95–0.98，全站只用一个值）。列表行、表格行、菜单项按下用底色变化，不缩放。进场从 `scale(0.95)` + opacity 0 开始，不从 `scale(0)`。
 - 弹层从触发点原点缩放，对话框从中心。
 - 交错间隔 30–80ms，位移 `translateY(8px)`。
-- 会在手机上用的项目，全部 `:hover` 规则放进 `@media (hover: hover) and (pointer: fine)`。
+- hover 门控见 [手机网页](mobile-web.md) 症状表第一行，由 ui_lint U07 检查。
 - 过渡中的 `filter: blur()` <20px（Safari 开销大）。用户能中途再次操作的 UI 用 transition；keyframes 用于循环（转圈、骨架屏）和不会被打断的一次性编排。
-- reduced-motion：去掉位移，保留 opacity 和颜色，降级为 200ms 淡入淡出。
+- reduced-motion 的降级写法见 [动效构建](motion.md) 第 7 节。
 - 一次编排好的页面载入，胜过零散的微交互（说服和体验模式的页面；操作和阅读模式的首次渲染直接显示）。
 
 ## 4. 交互状态与可访问性
 
 - 8 种状态：default、hover、focus、active、disabled、loading、error、success。hover 与 focus 分开设计。
 - 焦点环：用 `:focus-visible`；2–3px，外偏移 2px，与周围对比 ≥3:1；全站一致。不写没有替代的 `outline: none`。
-- 触控目标 ≥44×44px。
+- 触控目标见 [工艺审计清单](craft-checklist.md) 第 1 节，由 ui_render_check R05 检查。
 - 用真实 `<button>`、`<a href>`、`<input>`、`<label>`；不给 div 加 onClick。仅图标按钮加 `aria-label`，装饰 SVG 加 `aria-hidden="true"`。
 - 对话框用原生 `<dialog>.showModal()` 或给背景加 `inert`。优先撤销，确认框只留给不可逆、高成本或批量操作。
 - 下拉用 `popover`／`popovertarget` 或 CSS Anchor Positioning；绝对定位的下拉放在 `overflow: hidden` 容器里会被裁切，这是生成代码最常见的下拉 bug。
@@ -164,7 +154,6 @@ UI 动画默认 <300ms；对话框、抽屉、底部面板、toast 是例外。�
 **排版**
 - 标题用 `text-wrap: balance`，正文用 `text-wrap: pretty`。
 - 模型 ID、hash、长路径用 `overflow-wrap: anywhere; word-break: normal`，不撑破容器。
-- 输入框字号用 `max(16px, …)`，避免 iOS 聚焦时页面缩放。
 - 计时、Token 数、时间戳、表格数字用 `tabular-nums`。
 - 行内图标 `vertical-align: -0.125em`（小字 -0.075em），与字母视觉中心对齐。
 - 深色模式下可变字体的字重降 30–40（如 400→360、500→460），抵消浅字在暗底上的光渗变粗。只在使用可变字体时适用。
